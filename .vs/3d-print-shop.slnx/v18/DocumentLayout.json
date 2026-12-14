@@ -1,0 +1,275 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\index.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\index.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\CartPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\CartPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\ProductDetailsPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\ProductDetailsPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\Layout\\Header.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\Layout\\Header.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\App.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\App.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\context\\CartContext.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\context\\CartContext.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\context\\AuthContext.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\context\\AuthContext.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\admin\\ProductFormPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\admin\\ProductFormPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\admin\\ProductsAdminPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\admin\\ProductsAdminPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\OrdersPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\OrdersPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\LoginPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\LoginPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\ProductCard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\ProductCard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\CatalogPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\CatalogPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\Layout\\Layout.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\Layout\\Layout.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\OrderDetailsPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\pages\\OrderDetailsPage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Header.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\Layout\\Header.jsx",
+              "RelativeDocumentMoniker": "src\\components\\Layout\\Header.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\Layout\\Header.jsx",
+              "RelativeToolTip": "src\\components\\Layout\\Header.jsx",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAgwDUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:29:36.761Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProductDetailsPage.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\ProductDetailsPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\ProductDetailsPage.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\ProductDetailsPage.jsx",
+              "RelativeToolTip": "src\\pages\\ProductDetailsPage.jsx",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAIwJYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:24:39.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CartPage.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\CartPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\CartPage.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\CartPage.jsx",
+              "RelativeToolTip": "src\\pages\\CartPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:25:26.448Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "index.css",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\index.css",
+              "RelativeDocumentMoniker": "src\\index.css",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\index.css",
+              "RelativeToolTip": "src\\index.css",
+              "ViewState": "AgIAAAwCAAAAAAAAAAAswD8CAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-14T07:20:44.576Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "App.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\App.jsx",
+              "RelativeDocumentMoniker": "src\\App.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\App.jsx",
+              "RelativeToolTip": "src\\App.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEsAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:29:13.338Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CartContext.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\context\\CartContext.jsx",
+              "RelativeDocumentMoniker": "src\\context\\CartContext.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\context\\CartContext.jsx",
+              "RelativeToolTip": "src\\context\\CartContext.jsx",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAQwF4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:28:51.746Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AuthContext.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\context\\AuthContext.jsx",
+              "RelativeDocumentMoniker": "src\\context\\AuthContext.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\context\\AuthContext.jsx",
+              "RelativeToolTip": "src\\context\\AuthContext.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:28:41.179Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ProductFormPage.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\admin\\ProductFormPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\admin\\ProductFormPage.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\admin\\ProductFormPage.jsx",
+              "RelativeToolTip": "src\\pages\\admin\\ProductFormPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:27:12.232Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ProductsAdminPage.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\admin\\ProductsAdminPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\admin\\ProductsAdminPage.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\admin\\ProductsAdminPage.jsx",
+              "RelativeToolTip": "src\\pages\\admin\\ProductsAdminPage.jsx",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:27:05.249Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "OrdersPage.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\OrdersPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\OrdersPage.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\OrdersPage.jsx",
+              "RelativeToolTip": "src\\pages\\OrdersPage.jsx",
+              "ViewState": "AgIAABsAAAAAAAAAAAAQwEwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:26:23.132Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "LoginPage.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\LoginPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\LoginPage.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\LoginPage.jsx",
+              "RelativeToolTip": "src\\pages\\LoginPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:25:27.154Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ProductCard.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\ProductCard.jsx",
+              "RelativeDocumentMoniker": "src\\components\\ProductCard.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\ProductCard.jsx",
+              "RelativeToolTip": "src\\components\\ProductCard.jsx",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwEQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:25:17.337Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CatalogPage.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\CatalogPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\CatalogPage.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\CatalogPage.jsx",
+              "RelativeToolTip": "src\\pages\\CatalogPage.jsx",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAQwHUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:24:21.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Layout.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\Layout\\Layout.jsx",
+              "RelativeDocumentMoniker": "src\\components\\Layout\\Layout.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\components\\Layout\\Layout.jsx",
+              "RelativeToolTip": "src\\components\\Layout\\Layout.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:10:55.611Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "OrderDetailsPage.jsx",
+              "DocumentMoniker": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\OrderDetailsPage.jsx",
+              "RelativeDocumentMoniker": "src\\pages\\OrderDetailsPage.jsx",
+              "ToolTip": "C:\\Users\\RPO23.ITTOP\\3d-print-shop\\src\\pages\\OrderDetailsPage.jsx",
+              "RelativeToolTip": "src\\pages\\OrderDetailsPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-14T07:13:00.004Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
