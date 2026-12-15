@@ -27,7 +27,6 @@ const mockOrders = [
 export default function OrdersPage() {
     const { isAdmin, isManager, user } = useAuth();
 
-    // Клиент видит только свои заказы (упрощённо)
     const orders =
         user?.role === 'Client'
             ? mockOrders.filter((o) => o.clientName.includes(user.fullName?.split(' ')[0] || ''))

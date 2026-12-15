@@ -10,10 +10,13 @@ import CatalogPage from './pages/CatalogPage';
 import ProductDetailsPage from './pages/ProductDetailsPage';
 import CartPage from './pages/CartPage';
 import OrdersPage from './pages/OrdersPage';
+import OrderDetailsPage from './pages/OrderDetailsPage';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import ProductsAdminPage from './pages/admin/ProductsAdminPage';
 import ProductFormPage from './pages/admin/ProductFormPage';
+import OrdersAdminPage from './pages/admin/OrdersAdminPage';
+import OrderFormPage from './pages/admin/OrderFormPage';
 
 function App() {
     return (
@@ -33,6 +36,14 @@ function App() {
                                 element={
                                     <ProtectedRoute roles={['Manager', 'Admin', 'Client']}>
                                         <OrdersPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+                            <Route
+                                path="orders/:id"
+                                element={
+                                    <ProtectedRoute roles={['Manager', 'Admin', 'Client']}>
+                                        <OrderDetailsPage />
                                     </ProtectedRoute>
                                 }
                             />
@@ -58,6 +69,31 @@ function App() {
                                 element={
                                     <ProtectedRoute roles={['Admin']}>
                                         <ProductFormPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route
+                                path="admin/orders"
+                                element={
+                                    <ProtectedRoute roles={['Admin']}>
+                                        <OrdersAdminPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+                            <Route
+                                path="admin/orders/create"
+                                element={
+                                    <ProtectedRoute roles={['Admin']}>
+                                        <OrderFormPage />
+                                    </ProtectedRoute>
+                                }
+                            />
+                            <Route
+                                path="admin/orders/edit/:id"
+                                element={
+                                    <ProtectedRoute roles={['Admin']}>
+                                        <OrderFormPage />
                                     </ProtectedRoute>
                                 }
                             />

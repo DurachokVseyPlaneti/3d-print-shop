@@ -32,7 +32,6 @@ export default function CartPage() {
             return;
         }
 
-        // Проверка остатков
         for (const item of items) {
             if (item.quantity > (item.maxStock || 0)) {
                 toast.error(`Недостаточно товара «${item.name}» на складе`);
@@ -42,7 +41,6 @@ export default function CartPage() {
 
         setIsSubmitting(true);
 
-        // Имитация отправки на сервер
         setTimeout(() => {
             const newOrderNumber = `ORD-${Date.now().toString().slice(-6)}`;
 
@@ -57,7 +55,6 @@ export default function CartPage() {
         }, 800);
     };
 
-    // Успешное оформление
     if (orderSuccess) {
         return (
             <div className="cart-page success-page">

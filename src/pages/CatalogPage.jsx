@@ -10,12 +10,11 @@ export default function CatalogPage() {
     const [search, setSearch] = useState('');
     const [supplier, setSupplier] = useState('Все поставщики');
     const [category, setCategory] = useState('Все категории');
-    const [sortOrder, setSortOrder] = useState('none'); // none | asc | desc
+    const [sortOrder, setSortOrder] = useState('none'); 
 
     const filteredProducts = useMemo(() => {
         let result = [...mockProducts];
 
-        // Поиск по всем текстовым полям
         if (search.trim()) {
             const q = search.toLowerCase();
             result = result.filter(
@@ -30,17 +29,17 @@ export default function CatalogPage() {
             );
         }
 
-        // Фильтр по поставщику
+       
         if (supplier !== 'Все поставщики') {
             result = result.filter((p) => p.supplier === supplier);
         }
 
-        // Фильтр по категории (дополнительно)
+        
         if (category !== 'Все категории') {
             result = result.filter((p) => p.category === category);
         }
 
-        // Сортировка по количеству на складе
+        
         if (sortOrder === 'asc') {
             result.sort((a, b) => a.total_stock - b.total_stock);
         } else if (sortOrder === 'desc') {
