@@ -62,27 +62,33 @@ export default function ProductsAdminPage() {
                         </tr>
                     </thead>
                     <tbody>
-                        {products.map((p) => (
-                            <tr key={p.id}>
-                                <td>{p.id}</td>
-                                <td>{p.name}</td>
-                                <td>{p.category}</td>
-                                <td>{Number(p.final_price).toFixed(2)} ₽</td>
-                                <td>{p.discount_percent}%</td>
-                                <td>{p.total_stock}</td>
-                                <td className="actions">
-                                    <Link to={`/admin/products/edit/${p.id}`} className="btn-edit">
-                                        Изменить
-                                    </Link>
-                                    <button
-                                        className="btn-delete"
-                                        onClick={() => handleDelete(p.id, p.name)}
-                                    >
-                                        Удалить
-                                    </button>
-                                </td>
+                        {products.length === 0 ? (
+                            <tr>
+                                <td colSpan={7}>Товаров нет</td>
                             </tr>
-                        ))}
+                        ) : (
+                            products.map((p) => (
+                                <tr key={p.id}>
+                                    <td>{p.id}</td>
+                                    <td>{p.name}</td>
+                                    <td>{p.category}</td>
+                                    <td>{Number(p.final_price).toFixed(2)} ₽</td>
+                                    <td>{p.discount_percent}%</td>
+                                    <td>{p.total_stock}</td>
+                                    <td className="actions">
+                                        <Link to={`/admin/products/edit/${p.id}`} className="btn-edit">
+                                            Изменить
+                                        </Link>
+                                        <button
+                                            className="btn-delete"
+                                            onClick={() => handleDelete(p.id, p.name)}
+                                        >
+                                            Удалить
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))
+                        )}
                     </tbody>
                 </table>
             )}

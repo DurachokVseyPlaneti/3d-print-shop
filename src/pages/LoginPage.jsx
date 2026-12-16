@@ -1,35 +1,28 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { loginRequest } from '../api/authApi';
 import { toast } from 'react-toastify';
-
-// Временные пользователи (потом замените на запрос к API)
-const USERS = [
-    { id: 1, login: 'admin', password: 'admin', role: 'Admin', fullName: 'Иванов Иван Иванович' },
-    { id: 2, login: 'manager', password: 'manager', role: 'Manager', fullName: 'Петров Пётр Петрович' },
-    { id: 3, login: 'client', password: 'client', role: 'Client', fullName: 'Сидорова Анна Сергеевна' },
-];
 
 export default function LoginPage() {
     const [login, setLogin] = useState('');
     const [password, setPassword] = useState('');
+    const [submitting, setSubmitting] = useState(false);
     const { login: authLogin } = useAuth();
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-
-        const foundUser = USERS.find(
-            (u) => u.login === login && u.password === password
-        );
-
-        if (foundUser) {
-            const { password: _, ...userWithoutPassword } = foundUser;
-            authLogin(userWithoutPassword);
-            toast.success(`Добро пожаловать, ${foundUser.fullName}!`);
+        setSubmitting(true);
+        try {
+            const user = await loginRequest({ login, password });
+            authLogin(user);
+            toast.success(`Добро пожаловать, ${user.fullName}!`);
             navigate('/');
-        } else {
-            toast.error('Неверный логин или пароль');
+        } catch (err) {
+            toast.error(err.message || 'Неверный логин или пароль');
+        } finally {
+            setSubmitting(false);
         }
     };
 
@@ -52,6 +45,7 @@ export default function LoginPage() {
                             onChange={(e) => setLogin(e.target.value)}
                             required
                             placeholder="Введите логин"
+                            autoComplete="username"
                         />
                     </div>
 
@@ -63,17 +57,24 @@ export default function LoginPage() {
                             onChange={(e) => setPassword(e.target.value)}
                             required
                             placeholder="Введите пароль"
+                            autoComplete="current-password"
                         />
                     </div>
 
-                    <button type="submit" className="btn-primary">
-                        Войти
+                    <button type="submit" className="btn-primary" disabled={submitting}>
+                        {submitting ? 'Вход…' : 'Войти'}
                     </button>
                 </form>
 
-                <button onClick={handleGuest} className="btn-guest">
+                <button type="button" onClick={handleGuest} className="btn-guest">
                     Войти как гость
                 </button>
+
+                <div className="login-hint" style={{ marginTop: 16, fontSize: 13, opacity: 0.75 }}>
+                    <div>admin / admin — Админ</div>
+                    <div>manager / manager — Менеджер</div>
+                    <div>client1 / client1 — Клиент</div>
+                </div>
             </div>
         </div>
     );
