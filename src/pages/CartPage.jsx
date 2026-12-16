@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { createOrder } from '../api/ordersApi';
+import { pickupPoints } from '../data/mockProducts';
+import PickupMap from '../components/PickupMap';
 import { toast } from 'react-toastify';
 
 export default function CartPage() {
@@ -14,6 +17,11 @@ export default function CartPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [orderSuccess, setOrderSuccess] = useState(false);
     const [orderNumber, setOrderNumber] = useState(null);
+
+    const handleSelectPoint = (point) => {
+        setPickupAddress(point.address);
+        toast.info(`Выбран: ${point.name}`);
+    };
 
     const handlePlaceOrder = async () => {
         if (!isAuthenticated) {
@@ -40,19 +48,21 @@ export default function CartPage() {
         }
 
         setIsSubmitting(true);
-
-        setTimeout(() => {
-            const newOrderNumber = `ORD-${Date.now().toString().slice(-6)}`;
-
-            // Здесь позже будет реальный API-запрос:
-            // await api.post('/orders', { items, pickupAddress, userId: user.id })
-
-            setOrderNumber(newOrderNumber);
+        try {
+            const result = await createOrder({
+                items,
+                pickupAddress: pickupAddress.trim(),
+                user,
+            });
+            setOrderNumber(result.number);
             setOrderSuccess(true);
             clearCart();
-            setIsSubmitting(false);
             toast.success('Заказ успешно оформлен!');
-        }, 800);
+        } catch (e) {
+            toast.error(e.message || 'Не удалось оформить заказ');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     if (orderSuccess) {
@@ -78,7 +88,6 @@ export default function CartPage() {
         );
     }
 
-    // Пустая корзина
     if (items.length === 0) {
         return (
             <div className="cart-page empty-cart">
@@ -96,7 +105,6 @@ export default function CartPage() {
             <h1>Корзина ({totalItems})</h1>
 
             <div className="cart-layout">
-                {/* Список товаров */}
                 <div className="cart-items">
                     {items.map((item) => (
                         <div key={item.id} className="cart-item">
@@ -169,7 +177,6 @@ export default function CartPage() {
                     ))}
                 </div>
 
-                {/* Итоги и оформление */}
                 <div className="cart-summary">
                     <h2>Оформление заказа</h2>
 
@@ -185,10 +192,30 @@ export default function CartPage() {
                     {isAuthenticated && (
                         <>
                             <div className="form-group">
-                                <label>Адрес пункта выдачи *</label>
+                                <label>Пункты выдачи на карте</label>
+                                <PickupMap onSelect={handleSelectPoint} />
+                            </div>
+
+                            <div className="form-group">
+                                <label>Пункт выдачи *</label>
+                                <select
+                                    value={pickupAddress}
+                                    onChange={(e) => setPickupAddress(e.target.value)}
+                                >
+                                    <option value="">Выберите пункт</option>
+                                    {pickupPoints.map((p) => (
+                                        <option key={p.id} value={p.address}>
+                                            {p.name} — {p.address}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+
+                            <div className="form-group">
+                                <label>Или введите адрес вручную</label>
                                 <input
                                     type="text"
-                                    placeholder="ул. Примерная, 10, пункт выдачи №3"
+                                    placeholder="Адрес пункта выдачи"
                                     value={pickupAddress}
                                     onChange={(e) => setPickupAddress(e.target.value)}
                                 />
