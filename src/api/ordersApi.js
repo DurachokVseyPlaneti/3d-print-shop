@@ -1,7 +1,23 @@
 import api, { USE_MOCK, delay } from './axios';
 import { mockOrders, pickupPoints } from '../data/mockProducts';
 
-let ordersStore = [...mockOrders];
+const ORDERS_KEY = '3d_shop_orders';
+
+function loadOrders() {
+    try {
+        const saved = localStorage.getItem(ORDERS_KEY);
+        if (saved) return JSON.parse(saved);
+    } catch {
+        // игнорируем ошибку парсинга
+    }
+    return [...mockOrders];
+}
+
+function saveOrders() {
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(ordersStore));
+}
+
+let ordersStore = loadOrders();
 let nextOrderId = Math.max(...ordersStore.map((o) => o.id), 0) + 1;
 
 export async function fetchOrders({ userId, role, dateFrom, dateTo, status } = {}) {
@@ -39,7 +55,7 @@ export async function fetchOrderById(id, { userId, role } = {}) {
     return data;
 }
 
-export async function createOrder({ items, pickupAddress, comment, user }) {
+export async function createOrder({ items, pickupAddress, comment, status = 'Новый', user }) {
     if (!user?.id) {
         throw new Error('Для оформления заказа необходимо войти в систему');
     }
@@ -66,7 +82,7 @@ export async function createOrder({ items, pickupAddress, comment, user }) {
             order_number: orderNumber,
             user_id: user.id,
             clientName: user.fullName,
-            status: 'Новый',
+            status: status || 'Новый',
             status_id: 1,
             pickupAddress: pickupAddress.trim(),
             orderDate: new Date().toISOString().slice(0, 10),
@@ -82,6 +98,7 @@ export async function createOrder({ items, pickupAddress, comment, user }) {
         };
 
         ordersStore = [order, ...ordersStore];
+        saveOrders();
         return { orderId: order.id, number: orderNumber, total };
     }
 
@@ -89,6 +106,51 @@ export async function createOrder({ items, pickupAddress, comment, user }) {
         items: items.map((i) => ({ variantId: i.variantId || i.id, quantity: i.quantity })),
         pickupAddress,
         comment,
+        status,
+    });
+    return data;
+}
+
+export async function updateOrder(id, { items, pickupAddress, comment, status }) {
+    if (!pickupAddress?.trim()) {
+        throw new Error('Укажите адрес пункта выдачи');
+    }
+    if (!items?.length) {
+        throw new Error('Добавьте хотя бы один товар');
+    }
+
+    if (USE_MOCK) {
+        await delay(300);
+        const idx = ordersStore.findIndex((o) => o.id === Number(id));
+        if (idx === -1) throw new Error('Заказ не найден');
+
+        const total = items.reduce((s, i) => s + i.final_price * i.quantity, 0);
+        const prev = ordersStore[idx];
+
+        const updated = {
+            ...prev,
+            pickupAddress: pickupAddress.trim(),
+            comment: comment || null,
+            status: status || prev.status,
+            total,
+            items: items.map((i) => ({
+                name: i.name,
+                quantity: i.quantity,
+                price: i.final_price,
+                line_total: i.final_price * i.quantity,
+            })),
+        };
+
+        ordersStore[idx] = updated;
+        saveOrders();
+        return updated;
+    }
+
+    const { data } = await api.put(`/orders/${id}`, {
+        items: items.map((i) => ({ variantId: i.variantId || i.id, quantity: i.quantity })),
+        pickupAddress,
+        comment,
+        status,
     });
     return data;
 }
@@ -99,6 +161,7 @@ export async function deleteOrder(id) {
         const idx = ordersStore.findIndex((o) => o.id === Number(id));
         if (idx === -1) throw new Error('Заказ не найден');
         ordersStore.splice(idx, 1);
+        saveOrders();
         return;
     }
     await api.delete(`/orders/${id}`);

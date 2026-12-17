@@ -1,18 +1,44 @@
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { mockProducts } from '../data/mockProducts';
+import { fetchProductById } from '../api/productsApi';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { toast } from 'react-toastify';
-import { useState } from 'react';
 
 export default function ProductDetailsPage() {
     const { id } = useParams();
     const navigate = useNavigate();
     const { isAuthenticated } = useAuth();
     const { addToCart } = useCart();
+
+    const [product, setProduct] = useState(null);
+    const [loading, setLoading] = useState(true);
     const [quantity, setQuantity] = useState(1);
 
-    const product = mockProducts.find((p) => p.id === Number(id));
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            setLoading(true);
+            try {
+                const data = await fetchProductById(id);
+                if (!cancelled) {
+                    setProduct(data);
+                    setQuantity(1);
+                }
+            } catch {
+                if (!cancelled) setProduct(null);
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        })();
+        return () => {
+            cancelled = true;
+        };
+    }, [id]);
+
+    if (loading) {
+        return <p>Загрузка…</p>;
+    }
 
     if (!product) {
         return (
