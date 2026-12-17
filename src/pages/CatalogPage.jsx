@@ -1,25 +1,50 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import ProductCard from '../components/ProductCard';
-import { mockProducts, mockSuppliers, mockCategories } from '../data/mockProducts';
+import { fetchProducts, getSupplierOptions, getCategoryOptions } from '../api/productsApi';
 import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-toastify';
 
 export default function CatalogPage() {
     const { isManager, isAdmin } = useAuth();
     const canFilter = isManager || isAdmin;
 
+    const [items, setItems] = useState([]);
+    const [loading, setLoading] = useState(true);
+
     const [search, setSearch] = useState('');
     const [supplier, setSupplier] = useState('Все поставщики');
     const [category, setCategory] = useState('Все категории');
-    const [sortOrder, setSortOrder] = useState('none'); 
+    const [sortOrder, setSortOrder] = useState('none');
+
+    const suppliers = getSupplierOptions();
+    const categories = getCategoryOptions();
+
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            setLoading(true);
+            try {
+                const data = await fetchProducts({});
+                if (!cancelled) setItems(data);
+            } catch (e) {
+                if (!cancelled) toast.error(e.message || 'Ошибка загрузки каталога');
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        })();
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     const filteredProducts = useMemo(() => {
-        let result = [...mockProducts];
+        let result = [...items];
 
         if (search.trim()) {
             const q = search.toLowerCase();
             result = result.filter(
                 (p) =>
-                    p.name.toLowerCase().includes(q) ||
+                    p.name?.toLowerCase().includes(q) ||
                     p.description?.toLowerCase().includes(q) ||
                     p.category?.toLowerCase().includes(q) ||
                     p.material?.toLowerCase().includes(q) ||
@@ -29,17 +54,14 @@ export default function CatalogPage() {
             );
         }
 
-       
         if (supplier !== 'Все поставщики') {
             result = result.filter((p) => p.supplier === supplier);
         }
 
-        
         if (category !== 'Все категории') {
             result = result.filter((p) => p.category === category);
         }
 
-        
         if (sortOrder === 'asc') {
             result.sort((a, b) => a.total_stock - b.total_stock);
         } else if (sortOrder === 'desc') {
@@ -47,7 +69,7 @@ export default function CatalogPage() {
         }
 
         return result;
-    }, [search, supplier, category, sortOrder]);
+    }, [items, search, supplier, category, sortOrder]);
 
     return (
         <div className="catalog-page">
@@ -72,7 +94,7 @@ export default function CatalogPage() {
                         onChange={(e) => setSupplier(e.target.value)}
                         className="filter-select"
                     >
-                        {mockSuppliers.map((s) => (
+                        {suppliers.map((s) => (
                             <option key={s} value={s}>
                                 {s}
                             </option>
@@ -84,7 +106,7 @@ export default function CatalogPage() {
                         onChange={(e) => setCategory(e.target.value)}
                         className="filter-select"
                     >
-                        {mockCategories.map((c) => (
+                        {categories.map((c) => (
                             <option key={c} value={c}>
                                 {c}
                             </option>
@@ -103,15 +125,19 @@ export default function CatalogPage() {
                 </div>
             )}
 
-            <div className="products-grid">
-                {filteredProducts.length === 0 ? (
-                    <p className="no-results">Товары не найдены</p>
-                ) : (
-                    filteredProducts.map((product) => (
-                        <ProductCard key={product.id} product={product} />
-                    ))
-                )}
-            </div>
+            {loading ? (
+                <p>Загрузка…</p>
+            ) : (
+                <div className="products-grid">
+                    {filteredProducts.length === 0 ? (
+                        <p className="no-results">Товары не найдены</p>
+                    ) : (
+                        filteredProducts.map((product) => (
+                            <ProductCard key={product.id} product={product} />
+                        ))
+                    )}
+                </div>
+            )}
         </div>
     );
 }

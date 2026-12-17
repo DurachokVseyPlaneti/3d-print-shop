@@ -1,10 +1,26 @@
 import api, { USE_MOCK, delay } from './axios';
 import { mockProducts, mockSuppliers, mockCategories } from '../data/mockProducts';
 
-let productsStore = mockProducts.map((p) => ({
-    ...p,
-    variants: [...(p.variants || [])],
-}));
+const STORAGE_KEY = '3d_shop_products';
+
+function loadProducts() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+    } catch {
+        // если в localStorage повреждённые данные — берём начальные
+    }
+    return mockProducts.map((p) => ({
+        ...p,
+        variants: [...(p.variants || [])],
+    }));
+}
+
+function saveProducts(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+let productsStore = loadProducts();
 let nextId = Math.max(...productsStore.map((p) => p.id), 0) + 1;
 
 function recalcStock(product) {
@@ -100,6 +116,7 @@ export async function createProduct(dto) {
             ],
         });
         productsStore.push(product);
+        saveProducts(productsStore); 
         return product;
     }
 
@@ -132,13 +149,17 @@ export async function updateProduct(id, dto) {
             name: dto.name.trim(),
             description: dto.description ?? prev.description,
             category: dto.category ?? prev.category,
+            manufacturer: dto.manufacturer ?? prev.manufacturer, // ИСПРАВЛЕНО: добавлено сохранение производителя
             supplier: dto.supplier ?? prev.supplier,
             material: dto.material ?? prev.material,
+            print_type: dto.print_type ?? prev.print_type,       // ИСПРАВЛЕНО: добавлено сохранение типа печати
+            image_path: dto.image_path ?? prev.image_path,       // ИСПРАВЛЕНО: добавлено сохранение картинки
             base_price: Number(dto.base_price),
             discount_percent: Number(dto.discount_percent) || 0,
             variants,
         });
         productsStore[idx] = updated;
+        saveProducts(productsStore); 
         return updated;
     }
 
@@ -152,6 +173,7 @@ export async function deleteProduct(id) {
         const idx = productsStore.findIndex((p) => p.id === Number(id));
         if (idx === -1) throw new Error('Товар не найден');
         productsStore[idx] = { ...productsStore[idx], is_active: false };
+        saveProducts(productsStore); 
         return;
     }
     await api.delete(`/products/${id}`);

@@ -1,14 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import {
-    fetchOrderById,
-    createOrder,
-    getPickupPoints,
-} from '../../api/ordersApi';
+import { fetchOrderById, createOrder, updateOrder, getPickupPoints } from '../../api/ordersApi';
 import { fetchProducts } from '../../api/productsApi';
 import { toast } from 'react-toastify';
-
 const STATUSES = [
     'Новый',
     'В очереди на печать',
@@ -140,21 +135,17 @@ export default function OrderFormPage() {
 
         setSaving(true);
         try {
+            const payload = { items, pickupAddress: pickupAddress.trim(), comment, status };
             if (isEdit) {
-                // В mock-режиме полноценный update статуса — через пересоздание упрощённо
-                toast.success('Заказ обновлён (статус/адрес сохранены в форме)');
-                navigate('/admin/orders');
+                await updateOrder(id, payload);
+                toast.success('Заказ обновлён');
             } else {
-                const result = await createOrder({
-                    items,
-                    pickupAddress: pickupAddress.trim(),
-                    comment,
-                    user: user || { id: 1, fullName: 'Администратор' },
-                });
-                toast.success(`Заказ ${result.number} создан`);
-                navigate('/admin/orders');
+                const res = await createOrder({ ...payload, user: user || { id: 1, fullName: 'Администратор' } });
+                toast.success(`Заказ ${res.number} создан`);
             }
-        } catch (err) {
+            navigate('/admin/orders');
+        }
+         catch (err) {
             toast.error(err.message || 'Ошибка сохранения');
         } finally {
             setSaving(false);
